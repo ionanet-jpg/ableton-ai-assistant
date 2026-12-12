@@ -1,0 +1,26 @@
+name: Ableton MIDI Generator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-midi:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate MIDI
+        run: python lofi_midi_generator.py
+
+      - name: Save MIDI files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ableton-midi-files
+          path: "*.mid"
